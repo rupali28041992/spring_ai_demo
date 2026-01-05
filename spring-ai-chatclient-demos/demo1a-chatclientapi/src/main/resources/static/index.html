@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chat Client</title>
+</head>
+<body>
+    <h1>AI Chat Client</h1>
+    <div>
+        <textarea id="userInput" rows="4" cols="50" placeholder="Type your message here..."></textarea><br>
+        <button onclick="sendMessage()">Send</button>
+    </div>
+    <div id="response"></div>
+
+    <script>
+        function sendMessage() {
+            const userInput = document.getElementById('userInput').value;
+            fetch(`/chat?userInput=${encodeURIComponent(userInput)}`)
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('response').innerText = data;
+                });
+        }
+    </script>
+</body>
+</html>
