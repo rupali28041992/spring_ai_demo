@@ -1,0 +1,135 @@
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(-45deg,
+    #e0c3fc,   /* light lilac */
+    #ffc3a0,   /* soft peach */
+    #fcbad3,   /* pink rose */
+    #a18cd1,   /* soft periwinkle */
+    #fbc2eb,   /* pastel lavender-pink */
+    #fad0c4    /* creamy orange-pink */
+  );
+  background-size: 600% 600%;
+  animation: gradientFlow 18s ease-in-out infinite;
+  color: white;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+    .chat-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      background: #007bff;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .chat-window {
+		  position: fixed;
+		  top: 50%;               /* Move to the middle vertically */
+		  left: 50%;              /* Move to the middle horizontally */
+		  transform: translate(-50%, -50%); /* Offset by 50% of its own width and height */
+		  width: 90%;             /* Almost full width of the screen */
+		  height: 80%;            /* Adjust the height to your preference */
+		  background: white;
+		  border-radius: 12px;
+		  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+		  display: flex;
+		  flex-direction: column;
+		  overflow: hidden;
+		  z-index: 1000;
+	}
+
+    .chat-header {
+      background: #007bff;
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .chat-messages {
+	  padding: 10px;
+	  flex: 1;                /* Allow it to grow and fill remaining space */
+	  overflow-y: auto;
+	  display: flex;
+	  flex-direction: column;
+	  gap: 10px;
+	}
+
+    .message {
+      padding: 8px 12px;
+      border-radius: 10px;
+      max-width: 75%;
+      font-size: 14px;
+    }
+
+    .message.user {
+      background: #007bff;
+      color: white;
+      align-self: flex-end;
+    }
+
+    .message.bot {
+      background: #f1f1f1;
+      color: black;
+      align-self: flex-start;
+    }
+
+    .chat-form {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ccc;
+    }
+
+    .chat-form input {
+      flex: 1;
+      padding: 8px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-right: 8px;
+    }
+
+    .chat-form button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 0 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }

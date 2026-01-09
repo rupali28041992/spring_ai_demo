@@ -19,7 +19,7 @@ public class PromptController {
 
 	}
 
-	@GetMapping("/promptex2")
+	@GetMapping("promptex2/")
 	public String prompt_system_user() {
 		String output = "System Prompting: " + service.prompt_system_prompting() + "\n\n" +
 				"Role Prompting: " + service.prompt_role_prompting() + "\n\n" +

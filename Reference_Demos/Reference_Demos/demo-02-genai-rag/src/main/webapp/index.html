@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Assistant</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="chat-window" id="chat-window">
+    <div class="chat-header">AI Assistant</div>
+    <div class="chat-messages" id="chat-messages"></div>
+    <form class="chat-form" id="chat-form">
+      <input type="text" id="chat-input" placeholder="Type something..." required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <script>
+    
+    const chatWindow = document.getElementById('chat-window');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+    
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const userMsg = chatInput.value.trim();
+      if (!userMsg) return;
+
+      addMessage(userMsg, 'user');
+      chatInput.value = '';
+
+      const url = '/ask';
+		const data = {
+		  questionText: userMsg
+		};
+
+		const options = {
+		  method: 'POST',
+		  headers: {
+		    'Content-Type': 'application/json'
+		  },
+		  body: JSON.stringify(data)
+		};
+		
+		fetch(url, options)
+		  .then(response => {        		    
+		    return response.json();
+		  })
+		  .then(data => {
+		    console.log('Success:', data);
+		    if(data.answerText)
+		    	addMessage(data.answerText, 'bot');
+		    else
+		    	addMessage(`<span style="color:red;">Unexpected Error! Please retry.</span>`, 'bot');
+		  }).catch(error => {
+			    console.error('Error:', error);
+			    addMessage(`<span style="color:red;">Unexpected Error! Please retry.</span>`, 'bot');
+		  });
+		
+		
+    });
+
+    function addMessage(text, sender) {
+      const msg = document.createElement('div');
+      msg.className = `message ${sender}`;
+      msg.innerHTML = text;
+      chatMessages.appendChild(msg);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+  </script>
+</body>
+</html>
